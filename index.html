@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificación de Certificado | Elikaty Servicios Aereos C.A</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+            max-width: 520px;
+            width: 100%;
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%);
+            color: white;
+            padding: 32px 28px;
+            text-align: center;
+            position: relative;
+        }
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 0; right: 0;
+            height: 40px;
+            background: white;
+            border-radius: 50% 50% 0 0;
+        }
+        .plane-icon {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+        }
+        .header h1 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .header p {
+            font-size: 0.85rem;
+            opacity: 0.85;
+            margin-top: 4px;
+        }
+        .body {
+            padding: 36px 28px 28px;
+        }
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #dcfce7;
+            color: #166534;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+        .status-badge.invalid {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .field {
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .field:last-of-type {
+            border-bottom: none;
+        }
+        .field-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #94a3b8;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .field-value {
+            font-size: 1.05rem;
+            color: #0f172a;
+            font-weight: 600;
+        }
+        .field-value.name {
+            font-size: 1.25rem;
+            color: #1e3a5f;
+        }
+        .footer {
+            background: #f8fafc;
+            padding: 16px 28px;
+            text-align: center;
+            font-size: 0.78rem;
+            color: #94a3b8;
+            border-top: 1px solid #e2e8f0;
+        }
+        .footer strong {
+            color: #1e3a5f;
+        }
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        .search-box input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-family: inherit;
+        }
+        .search-box input:focus {
+            outline: none;
+            border-color: #1e3a5f;
+        }
+        .search-box button {
+            background: #1e3a5f;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .search-box button:hover {
+            background: #2c5282;
+        }
+        .no-data {
+            text-align: center;
+            padding: 30px 0;
+            color: #94a3b8;
+        }
+        .no-data svg {
+            opacity: 0.3;
+            margin-bottom: 12px;
+        }
+        .shield {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #1e3a5f, #c9a227);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 1.8rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="header">
+            <div class="plane-icon">✈️</div>
+            <h1>Verificación de Certificado</h1>
+            <p>Elikaty Servicios Aereos C.A</p>
+        </div>
+
+        <div class="body">
+            <!-- Buscador manual -->
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Ingresa número de C.I." value="">
+                <button onclick="verifyManual()">Verificar</button>
+            </div>
+
+            <div id="resultArea">
+                <div class="no-data">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                        <polyline points="21 15 16 10 5 21"/>
+                    </svg>
+                    <p>Escanea el código QR del certificado<br>o ingresa el número de C.I. arriba</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <strong>Elikaty Servicios Aereos C.A</strong> — OMAC-N 666 RIF J-411462900<br>
+            Comprometidos con la seguridad operacional
+        </div>
+    </div>
+
+    <script>
+        // ===================== BASE DE DATOS DE PARTICIPANTES =====================
+        // REEMPLAZA ESTO con tus datos reales o carga desde un JSON externo
+        const database = [
+            { id: "74456700-9", nombre: "JAVIER A. DÍAZ TORRES", curso: "ON THE JOB TRAINING (OTJ)", fecha: "11 de mayo de 2026", duracion: "1 hora", estado: "VÁLIDO" },
+            { id: "10502248-1", nombre: "ANTONIO Ó. ROMERO SÁNCHEZ", curso: "ON THE JOB TRAINING (OTJ)", fecha: "11 de mayo de 2026", duracion: "1 hora", estado: "VÁLIDO" },
+            { id: "96875747-0", nombre: "MARÍA N. LÓPEZ FERNÁNDEZ", curso: "ON THE JOB TRAINING (OTJ)", fecha: "11 de mayo de 2026", duracion: "1 hora", estado: "VÁLIDO" },
+            // Agrega más participantes aquí...
+        ];
+
+        // ===================== OBTENER ID DESDE URL =====================
+        function getIdFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('id') || params.get('ci') || params.get('cedula') || '';
+        }
+
+        // ===================== BUSCAR EN BASE DE DATOS =====================
+        function findParticipant(id) {
+            if (!id) return null;
+            const cleanId = String(id).trim();
+            return database.find(p => p.id === cleanId) || null;
+        }
+
+        // ===================== MOSTRAR RESULTADO =====================
+        function showResult(participant, id) {
+            const area = document.getElementById('resultArea');
+
+            if (!participant) {
+                area.innerHTML = `
+                    <div class="status-badge invalid">
+                        <span>❌</span> CERTIFICADO NO ENCONTRADO
+                    </div>
+                    <div class="field">
+                        <div class="field-label">C.I. Consultada</div>
+                        <div class="field-value">${id || '---'}</div>
+                    </div>
+                    <p style="color:#94a3b8;font-size:0.85rem;margin-top:12px;text-align:center">
+                        Verifica que el número esté correcto o contacta a Elikaty.
+                    </p>
+                `;
+                return;
+            }
+
+            area.innerHTML = `
+                <div class="shield">✈️</div>
+                <div class="status-badge">
+                    <span>✅</span> CERTIFICADO VÁLIDO
+                </div>
+                <div class="field">
+                    <div class="field-label">Participante</div>
+                    <div class="field-value name">${participant.nombre}</div>
+                </div>
+                <div class="field">
+                    <div class="field-label">Cédula de Identidad</div>
+                    <div class="field-value">${participant.id}</div>
+                </div>
+                <div class="field">
+                    <div class="field-label">Curso / Evento</div>
+                    <div class="field-value">${participant.curso}</div>
+                </div>
+                <div class="field">
+                    <div class="field-label">Fecha de Emisión</div>
+                    <div class="field-value">${participant.fecha}</div>
+                </div>
+                <div class="field">
+                    <div class="field-label">Duración</div>
+                    <div class="field-value">${participant.duracion}</div>
+                </div>
+                <div class="field">
+                    <div class="field-label">Estado</div>
+                    <div class="field-value" style="color:#059669;font-weight:700">${participant.estado}</div>
+                </div>
+            `;
+        }
+
+        function verifyManual() {
+            const id = document.getElementById('searchInput').value.trim();
+            const p = findParticipant(id);
+            showResult(p, id);
+        }
+
+        // ===================== AUTO-VERIFICAR AL CARGAR =====================
+        window.addEventListener('DOMContentLoaded', function() {
+            const id = getIdFromUrl();
+            if (id) {
+                document.getElementById('searchInput').value = id;
+                const p = findParticipant(id);
+                showResult(p, id);
+            }
+        });
+    </script>
+</body>
+</html>
